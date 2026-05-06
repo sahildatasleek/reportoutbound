@@ -1,38 +1,426 @@
-.App {
-  text-align: center;
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+  font-size: 13px;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* Root */
+.report-root {
+  max-width: 100%;
+  padding: 24px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* Header */
+.report-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.report-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.report-subtitle {
+  font-size: 13px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+/* Summary cards */
+.summary-cards {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.summary-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 18px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  min-width: 100px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
 }
 
-.App-link {
-  color: #61dafb;
+.summary-label {
+  font-size: 11px;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 600;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.summary-value {
+  font-size: 24px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-top: 2px;
+}
+
+/* Filters */
+.filters-bar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 9px;
+  color: #94a3b8;
+}
+
+.search-input {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 7px 30px 7px 30px;
+  font-size: 13px;
+  outline: none;
+  background: #fff;
+  width: 230px;
+  transition: border-color 0.15s;
+}
+
+.search-input:focus {
+  border-color: #2563eb;
+}
+
+.search-clear {
+  position: absolute;
+  right: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+}
+
+.filter-select {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 13px;
+  background: #fff;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.filter-select:focus {
+  border-color: #2563eb;
+}
+
+/* Table */
+.table-scroll {
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+  background: #fff;
+}
+
+.eval-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.th-meta {
+  background: #1e293b;
+  border-right: 2px solid #334155;
+}
+
+.th-section {
+  background: #1e3a5f;
+  color: #e0f2fe;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  padding: 8px 6px;
+  letter-spacing: 0.04em;
+  border-right: 2px solid #0f172a;
+  border-bottom: 1px solid #0f172a;
+  text-transform: uppercase;
+}
+
+.th-col {
+  background: #1e293b;
+  color: #e2e8f0;
+  padding: 8px 10px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  border-bottom: 2px solid #334155;
+  border-right: 1px solid #334155;
+  vertical-align: bottom;
+}
+
+.th-col:hover {
+  background: #334155;
+}
+
+.th-q {
+  min-width: 52px;
+  text-align: center;
+}
+
+.th-inner {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  justify-content: space-between;
+}
+
+.td-base {
+  padding: 7px 10px;
+  border-bottom: 1px solid #f1f5f9;
+  border-right: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+.td-center {
+  text-align: center;
+}
+
+.td-small {
+  font-size: 11px;
+  color: #475569;
+}
+
+.td-agent {
+  font-weight: 600;
+  color: #1d4ed8;
+}
+
+.tr-even { background: #fff; }
+.tr-odd  { background: #f8fafc; }
+
+.tr-even:hover, .tr-odd:hover {
+  background: #eff6ff;
+}
+
+/* Answer cells */
+.cell-yes {
+  color: #15803d;
+  font-weight: 600;
+  background: #f0fdf4;
+}
+
+.cell-no {
+  color: #b91c1c;
+  font-weight: 700;
+  background: #fff1f1;
+}
+
+.cell-na {
+  color: #64748b;
+  font-size: 11px;
+  background: #f8fafc;
+}
+
+.empty-row {
+  text-align: center;
+  padding: 32px;
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.row-count {
+  margin-top: 10px;
+  color: #64748b;
+  font-size: 12px;
+  text-align: right;
+}
+
+/* API controls */
+.api-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.api-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.date-input {
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  padding: 6px 8px;
+  font-size: 12px;
+  outline: none;
+  background: #f8fafc;
+}
+
+.date-input:focus { border-color: #2563eb; }
+
+.date-range-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 6px 12px;
+}
+
+.date-range-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.date-range-inputs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.date-range-display {
+  font-size: 11px;
+  color: #475569;
+  white-space: nowrap;
+  border-left: 1px solid #e2e8f0;
+  padding-left: 10px;
+  margin-left: 2px;
+}
+
+.date-sep {
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+/* Override react-datepicker input style */
+.react-datepicker-wrapper {
+  width: auto;
+}
+
+.react-datepicker__input-container input.date-input {
+  width: 120px;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* Highlight the selected range in the calendar */
+.react-datepicker__day--in-range {
+  background-color: #bfdbfe !important;
+  color: #1e3a8a !important;
+}
+
+.react-datepicker__day--range-start,
+.react-datepicker__day--range-end {
+  background-color: #2563eb !important;
+  color: #fff !important;
+  border-radius: 50% !important;
+}
+
+.react-datepicker__day--keyboard-selected {
+  background-color: #93c5fd !important;
+}
+
+.preset-btns {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.btn-preset {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #334155;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.btn-preset:hover {
+  background: #e0f2fe;
+  border-color: #2563eb;
+  color: #1d4ed8;
+}
+
+.btn-load {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 7px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-load:hover:not(:disabled) { background: #1d4ed8; }
+.btn-load:disabled { opacity: 0.6; cursor: not-allowed; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin 0.8s linear infinite; }
+
+/* Error banner */
+.error-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  color: #b91c1c;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 48px;
+  color: #64748b;
+  font-size: 14px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
 }
